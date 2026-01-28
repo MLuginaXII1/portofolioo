@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pick and Loved - Toko online thrifting dengan koleksi fashion berkualitas dan harga terjangkau. Sustainable fashion, timeless style.">
+  <meta name="keywords" content="thrift store, thrifting, fashion, sustainable fashion, pre-loved clothes, vintage">
+  <title>Pick and Loved - Sustainable Thrift Fashion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #FAFAFA;
+      --bg-secondary: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --accent-primary: #D4A574;
+      --accent-secondary: #8B7355;
+    }
+    
+    body.dark-mode {
+      --bg-primary: #1A1A1A;
+      --bg-secondary: #2D2D2D;
+      --text-primary: #FAFAFA;
+      --accent-primary: #D4A574;
+      --accent-secondary: #B8956A;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    
+    .chatbot-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+    }
+    
+    .chatbot-button {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    
+    .chatbot-button:hover {
+      transform: scale(1.1);
+    }
+    
+    .chatbot-window {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      width: 350px;
+      height: 450px;
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    .chatbot-window.active {
+      display: flex;
+    }
+    
+    .testimonial-carousel {
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .testimonial-item {
+      min-width: 100%;
+      padding: 0 20px;
+    }
+    
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+    
+    @media (max-width: 768px) {
+      .chatbot-window {
+        width: 90vw;
+        right: 5vw;
+      }
+      
+      .counter-number {
+        font-size: 2rem;
+      }
+    }
+    
+    .loading-spinner {
+      border: 3px solid rgba(212, 165, 116, 0.3);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <header class="sticky top-0 z-50 bg-white dark:bg-gray-900 shadow-md transition-colors duration-300" style="background-color: var(--bg-secondary);">
+   <nav class="container mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center space-x-2">
+      <svg class="w-8 h-8" style="color: var(--accent-primary);" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" />
+      </svg>
+      <h1 class="text-2xl font-bold" id="store-name-header">Pick and Loved</h1>
+     </div>
+     <div class="hidden md:flex items-center space-x-8"><a href="#home" class="nav-link hover:opacity-70 transition-opacity">Home</a> <a href="#products" class="nav-link hover:opacity-70 transition-opacity">Products</a> <a href="#about" class="nav-link hover:opacity-70 transition-opacity">About</a> <a href="#testimonials" class="nav-link hover:opacity-70 transition-opacity">Testimonials</a> <a href="#contact" class="nav-link hover:opacity-70 transition-opacity">Contact</a>
+     </div>
+     <div class="flex items-center space-x-4"><button id="search-toggle" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg></button> <button id="mobile-menu-toggle" class="md:hidden p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+    <div id="search-bar" class="mt-4 hidden"><input type="text" id="product-search" placeholder="Search products..." class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);">
+    </div>
+    <div id="mobile-menu" class="md:hidden mt-4 hidden">
+     <div class="flex flex-col space-y-3"><a href="#home" class="nav-link hover:opacity-70 transition-opacity">Home</a> <a href="#products" class="nav-link hover:opacity-70 transition-opacity">Products</a> <a href="#about" class="nav-link hover:opacity-70 transition-opacity">About</a> <a href="#testimonials" class="nav-link hover:opacity-70 transition-opacity">Testimonials</a> <a href="#contact" class="nav-link hover:opacity-70 transition-opacity">Contact</a>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <main>
+   <section id="home" class="relative min-h-screen flex items-center justify-center parallax-bg" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="container mx-auto px-6 text-center relative z-10 text-white">
+     <h2 class="text-5xl md:text-7xl font-bold mb-6 fade-in" id="hero-title">Discover Unique Thrift Treasures</h2>
+     <p class="text-xl md:text-2xl mb-8 fade-in" id="hero-subtitle">Quality pre-loved fashion at amazing prices</p>
+     <p class="text-lg mb-12 fade-in" id="tagline-text">Sustainable Fashion, Timeless Style</p><button id="cta-button" class="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 fade-in"> Shop Now </button>
+    </div>
+   </section>
+   <section class="py-20" style="background-color: var(--bg-secondary);">
+    <div class="container mx-auto px-6">
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="fade-in">
+       <div class="counter-number" data-target="5000">
+        0
+       </div>
+       <p class="text-lg mt-2">Produk Terjual</p>
+      </div>
+      <div class="fade-in">
+       <div class="counter-number" data-target="2500">
+        0
+       </div>
+       <p class="text-lg mt-2">Pelanggan Puas</p>
+      </div>
+      <div class="fade-in">
+       <div class="counter-number" data-target="98">
+        0
+       </div>
+       <p class="text-lg mt-2">% Kepuasan</p>
+      </div>
+      <div class="fade-in">
+       <div class="counter-number" data-target="150">
+        0
+       </div>
+       <p class="text-lg mt-2">Item Baru Mingguan</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="about" class="py-20" style="background-color: var(--bg-primary);">
+    <div class="container mx-auto px-6">
+     <div class="max-w-4xl mx-auto text-center fade-in">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Tentang Pick and Loved</h2>
+      <p class="text-lg leading-relaxed mb-8">Kami adalah toko thrift terpilih yang didedikasikan untuk menghadirkan potongan fashion pre-loved terbaik. Setiap item dipilih dengan hati-hati, diperiksa kualitasnya, dan dibersihkan untuk memastikan Anda hanya menerima yang terbaik. Misi kami adalah membuat fashion berkelanjutan dapat diakses sambil membantu Anda mengekspresikan gaya unik Anda.</p>
+      <div class="grid md:grid-cols-3 gap-8 mt-12">
+       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
+        <div class="text-4xl mb-4">
+         ♻️
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Berkelanjutan</h3>
+        <p>Pilihan fashion ramah lingkungan</p>
+       </div>
+       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
+        <div class="text-4xl mb-4">
+         ✨
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Kualitas</h3>
+        <p>Item yang dipilih dengan hati-hati</p>
+       </div>
+       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
+        <div class="text-4xl mb-4">
+         💰
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Terjangkau</h3>
+        <p>Harga bagus untuk semua</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="products" class="py-20" style="background-color: var(--bg-secondary);">
+    <div class="container mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Koleksi Kami</h2>
+     <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in"><button class="filter-btn px-6 py-2 rounded-full font-medium transition-all active" data-category="all" style="background-color: var(--accent-primary); color: white;"> Semua </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="tops" style="background-color: var(--bg-primary);"> Atasan </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="bottoms" style="background-color: var(--bg-primary);"> Bawahan </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="dresses" style="background-color: var(--bg-primary);"> Dress </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="outerwear" style="background-color: var(--bg-primary);"> Jaket </button>
+     </div>
+     <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+     </div>
+    </div>
+   </section>
+   <section id="testimonials" class="py-20" style="background-color: var(--bg-primary);">
+    <div class="container mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Apa Kata Pelanggan Kami</h2>
+     <div class="max-w-4xl mx-auto">
+      <div class="testimonial-carousel">
+       <div class="testimonial-track" id="testimonial-track">
+        <div class="testimonial-item">
+         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
+          <div class="text-5xl mb-4">
+           ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-lg mb-4 italic">"Amazing quality and great prices! I found the perfect vintage jacket here."</p>
+          <p class="font-semibold">- Sarah M.</p>
+         </div>
+        </div>
+        <div class="testimonial-item">
+         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
+          <div class="text-5xl mb-4">
+           ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-lg mb-4 italic">"Love the sustainable approach! Every piece is unique and well-maintained."</p>
+          <p class="font-semibold">- David L.</p>
+         </div>
+        </div>
+        <div class="testimonial-item">
+         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
+          <div class="text-5xl mb-4">
+           ⭐⭐⭐⭐⭐
+          </div>
+          <p class="text-lg mb-4 italic">"Best thrift store online! Fast shipping and excellent customer service."</p>
+          <p class="font-semibold">- Emma K.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flex justify-center mt-6 space-x-2"><button class="testimonial-dot w-3 h-3 rounded-full active" data-index="0" style="background-color: var(--accent-primary);"></button> <button class="testimonial-dot w-3 h-3 rounded-full" data-index="1" style="background-color: var(--accent-secondary);"></button> <button class="testimonial-dot w-3 h-3 rounded-full" data-index="2" style="background-color: var(--accent-secondary);"></button>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="contact" class="py-20" style="background-color: var(--bg-secondary);">
+    <div class="container mx-auto px-6">
+     <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Hubungi Kami</h2>
+      <div class="grid md:grid-cols-2 gap-12">
+       <div class="fade-in">
+        <h3 class="text-2xl font-semibold mb-6">Informasi Kontak</h3>
+        <div class="space-y-4">
+         <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+           </svg>
+          </div>
+          <div>
+           <p class="font-semibold">Email</p>
+           <p id="contact-email-value">pickandloved@gmail.com</p>
+          </div>
+         </div>
+         <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+           </svg>
+          </div>
+          <div>
+           <p class="font-semibold">Instagram</p>
+           <p id="contact-instagram-value">@picknloved</p>
+          </div>
+         </div>
+         <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+           </svg>
+          </div>
+          <div>
+           <p class="font-semibold">Telepon</p>
+           <p id="contact-phone-value">0831-2901-0700</p>
+          </div>
+         </div>
+        </div>
+        <div class="mt-8">
+         <h4 class="text-xl font-semibold mb-4">Bagikan ke Teman</h4>
+         <div class="flex space-x-4"><button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank', 'noopener,noreferrer')">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+           </svg></button> <button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&amp;text=Check out Pick and Loved!', '_blank', 'noopener,noreferrer')">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+           </svg></button> <button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://wa.me/?text=' + encodeURIComponent('Check out Pick and Loved! ' + window.location.href), '_blank', 'noopener,noreferrer')">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+           </svg></button>
+         </div>
+        </div>
+       </div>
+       <div class="fade-in">
+        <form id="contact-form" class="space-y-4">
+         <div><label class="block mb-2 font-medium">Nama</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+         </div>
+         <div><label class="block mb-2 font-medium">Email</label> <input type="email" id="contact-email-input" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+         </div>
+         <div><label class="block mb-2 font-medium">Pesan</label> <textarea id="contact-message" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"></textarea>
+         </div><button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Kirim Pesan </button>
+         <div id="contact-form-message" class="hidden p-3 rounded-lg text-center"></div>
+        </form>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="py-20" style="background-color: var(--bg-primary);">
+    <div class="container mx-auto px-6">
+     <div class="max-w-2xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-12 fade-in">Bagikan Masukan Anda</h2>
+      <form id="feedback-form" class="space-y-6 fade-in">
+       <div><label class="block mb-2 font-medium">Nama Anda</label> <input type="text" id="feedback-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);">
+       </div>
+       <div><label class="block mb-2 font-medium">Rating</label>
+        <div class="flex space-x-2"><button type="button" class="rating-star text-4xl" data-rating="1">☆</button> <button type="button" class="rating-star text-4xl" data-rating="2">☆</button> <button type="button" class="rating-star text-4xl" data-rating="3">☆</button> <button type="button" class="rating-star text-4xl" data-rating="4">☆</button> <button type="button" class="rating-star text-4xl" data-rating="5">☆</button>
+        </div><input type="hidden" id="feedback-rating-value" required>
+       </div>
+       <div><label class="block mb-2 font-medium">Masukan Anda</label> <textarea id="feedback-comment" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);"></textarea>
+       </div><button type="submit" id="feedback-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Kirim Masukan </button>
+       <div id="feedback-form-message" class="hidden p-3 rounded-lg text-center"></div>
+      </form>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="py-12" style="background-color: var(--bg-secondary);">
+   <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <h3 class="text-xl font-bold mb-4" id="footer-store-name">Pick and Loved</h3>
+      <p>Fashion berkelanjutan untuk semua</p>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Tautan Cepat</h4>
+      <ul class="space-y-2">
+       <li><a href="#home" class="hover:opacity-70 transition-opacity">Beranda</a></li>
+       <li><a href="#products" class="hover:opacity-70 transition-opacity">Produk</a></li>
+       <li><a href="#about" class="hover:opacity-70 transition-opacity">Tentang</a></li>
+       <li><a href="#contact" class="hover:opacity-70 transition-opacity">Kontak</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Kategori</h4>
+      <ul class="space-y-2">
+       <li><a href="#products" class="hover:opacity-70 transition-opacity">Atasan</a></li>
+       <li><a href="#products" class="hover:opacity-70 transition-opacity">Bawahan</a></li>
+       <li><a href="#products" class="hover:opacity-70 transition-opacity">Dress</a></li>
+       <li><a href="#products" class="hover:opacity-70 transition-opacity">Jaket</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4">Ikuti Kami</h4>
+      <div class="flex space-x-4"><a href="https://instagram.com/picknloved" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </svg></a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t pt-8 text-center" style="border-color: var(--accent-secondary);">
+     <p id="footer-copyright">© 2024 Pick and Loved. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <div class="chatbot-widget">
+   <div class="chatbot-window" id="chatbot-window">
+    <div class="p-4 font-semibold text-white" style="background-color: var(--accent-primary);">
+     Chat dengan Kami
+    </div>
+    <div class="flex-1 p-4 overflow-y-auto" id="chat-messages" style="background-color: var(--bg-primary);">
+     <div class="mb-4 p-3 rounded-lg" style="background-color: var(--bg-secondary);">
+      <p>Halo! Bagaimana kami bisa membantu Anda hari ini?</p>
+     </div>
+    </div>
+    <div class="p-4 border-t" style="border-color: var(--accent-secondary); background-color: var(--bg-secondary);">
+     <form id="chat-form" class="flex space-x-2"><input type="text" id="chat-input" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 rounded-lg border focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"> <button type="submit" class="px-4 py-2 rounded-lg text-white font-semibold" style="background-color: var(--accent-primary);"> Kirim </button>
+     </form>
+    </div>
+   </div><button class="chatbot-button" id="chatbot-toggle">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg></button>
+  </div>
+  <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+   <div class="rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto" style="background-color: var(--bg-secondary);">
+    <div class="p-6">
+     <div class="flex justify-between items-start mb-6">
+      <h3 id="modal-product-name" class="text-3xl font-bold"></h3><button id="close-modal" class="text-3xl hover:opacity-70">×</button>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div>
+       <div id="modal-product-image" class="w-full h-96 rounded-lg flex items-center justify-center text-6xl" style="background-color: var(--bg-primary);"></div>
+      </div>
+      <div>
+       <p id="modal-product-price" class="text-3xl font-bold mb-4" style="color: var(--accent-primary);"></p>
+       <div class="mb-4"><span class="font-semibold">Kualitas:</span> <span id="modal-product-quality" class="ml-2"></span>
+       </div>
+       <div class="mb-4"><span class="font-semibold">Kategori:</span> <span id="modal-product-category" class="ml-2"></span>
+       </div>
+       <p id="modal-product-description" class="mb-6 leading-relaxed"></p>
+       <form id="order-form" class="space-y-4">
+        <div><label class="block mb-2 font-medium">Nama Anda</label> <input type="text" id="order-name" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+        </div>
+        <div><label class="block mb-2 font-medium">Email</label> <input type="email" id="order-email" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+        </div>
+        <div><label class="block mb-2 font-medium">Telepon</label> <input type="tel" id="order-phone" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+        </div>
+        <div><label class="block mb-2 font-medium">Ukuran</label> <select id="order-size" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"> <option value="S">S</option> <option value="M">M</option> <option value="L">L</option> <option value="XL">XL</option> </select>
+        </div>
+        <div><label class="block mb-2 font-medium">Jumlah</label> <input type="number" id="order-quantity" min="1" value="1" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
+        </div><button type="submit" id="order-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Pesan Sekarang </button>
+        <div id="order-form-message" class="hidden p-3 rounded-lg text-center"></div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#FAFAFA",
+      surface_color: "#FFFFFF",
+      text_color: "#1A1A1A",
+      accent_primary_color: "#D4A574",
+      accent_secondary_color: "#8B7355",
+      font_family: "Inter",
+      font_size: 16,
+      store_name: "Pick and Loved",
+      tagline: "Sustainable Fashion, Timeless Style",
+      hero_title: "Thrifting Products by Lugina Hasan",
+      hero_subtitle: "top-tier pieces, broke-friendly prices",
+      cta_button: "Shop Now",
+      contact_email: "pickandloved@gmail.com",
+      contact_instagram: "@picknloved",
+      contact_phone: "0831-2901-0700",
+      footer_text: "© 2024 Pick and Loved. All rights reserved."
+    };
+
+    let currentTestimonial = 0;
+    let testimonialInterval;
+    let selectedRating = 0;
+    let currentProductId = null;
+    let allRecords = [];
+
+    const products = [
+      { id: 'p1', name: 'Denim Jacket', price: 'Rp 130.000', category: 'outerwear', quality: 'excellent', description: 'Classic denim jacket in excellent condition. Perfect for layering.', image: Wrangler Denim Jackets Wrangler Jacket With Fur Wrangler Denim ...},
+      { id: 'p2', name: 'Floral Summer Dress', price: 'Rp 100.000', category: 'dresses', quality: 'good', description: 'Beautiful floral pattern dress, ideal for summer outings.', image:  Floral Summer Maxi Dress - Grace and Lace},
+      { id: 'p3', name: 'Cotton T-Shirt', price: 'Rp 85.000', category: 'tops', quality: 'excellent', description: 'Soft cotton t-shirt in various colors. Comfortable everyday wear.', image: Jual Plain T-Shirts Cotton On Pria Original Terbaru | ZALORA ...},
+      { id: 'p4', name: 'High-Waist Jeans', price: 'Rp 165.000', category: 'bottoms', quality: 'good', description: 'Trendy high-waist jeans with a flattering fit.', image: Super High-Rise Bootcut Jean | Splendid},
+      { id: 'p5', name: 'Leather Bomber', price: 'Rp 250.000', category: 'outerwear', quality: 'excellent', description: 'Genuine leather bomber jacket. A timeless piece.', image: Leather Bomber Jacket - Brown – Paul Fredrick},
+      { id: 'p6', name: 'Silk Blouse', price: 'Rp 85.000', category: 'tops', quality: 'good', description: 'Elegant silk blouse perfect for office or evening wear.', image: Women's Satin Blouse | UNIQLO ID},
+      { id: 'p7', name: 'Maxi Dress', price: 'Rp 110.000', category: 'dresses', quality: 'excellent', description: 'Flowing maxi dress with beautiful draping.', image: Dress Panjang Wanita Hardware Sleeveless Maxi Dress},
+      { id: 'p8', name: 'Cargo Pants', price: 'Rp 75.000', category: 'bottoms', quality: 'fair', description: 'Practical cargo pants with multiple pockets.', image: Cotton lyocell cargo pants - Men | MANGO Indonesia}
+    ];
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('products-grid');
+      const searchTerm = document.getElementById('product-search').value.toLowerCase();
+      
+      const filtered = products.filter(p => {
+        const matchesCategory = filter === 'all' || p.category === filter;
+        const matchesSearch = p.name.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+      });
+      
+      grid.innerHTML = filtered.map(product => {
+        const qualityText = product.quality === 'excellent' ? 'Sangat Baik' : product.quality === 'good' ? 'Baik' : 'Cukup';
+        
+        const imageContent = product.image ? 
+          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'text-8xl\\'>${product.emoji || '📦'}</div>';"> :
+          ${product.emoji};
+        
+        return `
+          <div class="product-card rounded-lg overflow-hidden shadow-lg fade-in" style="background-color: var(--bg-secondary);">
+            <div class="h-64 flex items-center justify-center text-8xl" style="background-color: var(--bg-primary);">
+              ${imageContent}
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">${product.name}</h3>
+              <p class="text-2xl font-bold mb-2" style="color: var(--accent-primary);">${product.price}</p>
+              <p class="text-sm mb-4">${qualityText}</p>
+              <button onclick="openProductModal('${product.id}')" class="w-full py-2 rounded-lg font-semibold text-white transition-all hover:opacity-90" style="background-color: var(--accent-primary);">
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      observeElements();
+    }
+
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      
+      currentProductId = productId;
+      const modal = document.getElementById('product-modal');
+      
+      const qualityText = product.quality === 'excellent' ? 'Sangat Baik' : product.quality === 'good' ? 'Baik' : 'Cukup';
+      
+      const categoryText = product.category === 'tops' ? 'Atasan' : product.category === 'bottoms' ? 'Bawahan' : product.category === 'dresses' ? 'Dress' : 'Jaket';
+      
+      document.getElementById('modal-product-name').textContent = product.name;
+      document.getElementById('modal-product-price').textContent = product.price;
+      document.getElementById('modal-product-quality').textContent = qualityText;
+      document.getElementById('modal-product-category').textContent = categoryText;
+      document.getElementById('modal-product-description').textContent = product.description;
+      
+      const modalImage = document.getElementById('modal-product-image');
+      if (product.image) {
+        modalImage.innerHTML = <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.parentElement.textContent='${product.emoji || '📦'}';">;
+      } else {
+        modalImage.textContent = product.emoji;
+      }
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function observeElements() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('.counter-number').forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            counter.textContent = target;
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(current);
+          }
+        }, 16);
+      });
+    }
+
+    function rotateTestimonial() {
+      const track = document.getElementById('testimonial-track');
+      const dots = document.querySelectorAll('.testimonial-dot');
+      
+      currentTestimonial = (currentTestimonial + 1) % 3;
+      track.style.transform = translateX(-${currentTestimonial * 100}%);
+      
+      dots.forEach((dot, index) => {
+        if (index === currentTestimonial) {
+          dot.classList.add('active');
+          dot.style.backgroundColor = 'var(--accent-primary)';
+        } else {
+          dot.classList.remove('active');
+          dot.style.backgroundColor = 'var(--accent-secondary)';
+        }
+      });
+    }
+
+    async function onConfigChange(config) {
+      const root = document.documentElement;
+      root.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+      root.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+      root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      root.style.setProperty('--accent-primary', config.accent_primary_color || defaultConfig.accent_primary_color);
+      root.style.setProperty('--accent-secondary', config.accent_secondary_color || defaultConfig.accent_secondary_color);
+      
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Arial, sans-serif';
+      document.body.style.fontFamily = ${customFont}, ${baseFontStack};
+      
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.querySelectorAll('h1, h2').forEach(el => el.style.fontSize = ${baseSize * 2.5}px);
+      document.querySelectorAll('h3').forEach(el => el.style.fontSize = ${baseSize * 1.5}px);
+      document.querySelectorAll('p, a, button, input, textarea, select').forEach(el => el.style.fontSize = ${baseSize}px);
+      
+      document.getElementById('store-name-header').textContent = config.store_name || defaultConfig.store_name;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('tagline-text').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
+      document.getElementById('contact-email-value').textContent = config.contact_email || defaultConfig.contact_email;
+      document.getElementById('contact-instagram-value').textContent = config.contact_instagram || defaultConfig.contact_instagram;
+      document.getElementById('contact-phone-value').textContent = config.contact_phone || defaultConfig.contact_phone;
+      document.getElementById('footer-copyright').textContent = config.footer_text || defaultConfig.footer_text;
+      document.getElementById('footer-store-name').textContent = config.store_name || defaultConfig.store_name;
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data;
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.accent_primary_color || defaultConfig.accent_primary_color,
+                set: (value) => {
+                  config.accent_primary_color = value;
+                  window.elementSdk.setConfig({ accent_primary_color: value });
+                }
+              },
+              {
+                get: () => config.accent_secondary_color || defaultConfig.accent_secondary_color,
+                set: (value) => {
+                  config.accent_secondary_color = value;
+                  window.elementSdk.setConfig({ accent_secondary_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['store_name', config.store_name || defaultConfig.store_name],
+            ['tagline', config.tagline || defaultConfig.tagline],
+            ['hero_title', config.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+            ['cta_button', config.cta_button || defaultConfig.cta_button],
+            ['contact_email', config.contact_email || defaultConfig.contact_email],
+            ['contact_instagram', config.contact_instagram || defaultConfig.contact_instagram],
+            ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+            ['footer_text', config.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+
+      renderProducts();
+      observeElements();
+      
+      const countersObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            countersObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      countersObserver.observe(document.querySelector('.counter-number').parentElement.parentElement);
+
+      testimonialInterval = setInterval(rotateTestimonial, 5000);
+
+      document.getElementById('search-toggle').addEventListener('click', () => {
+        document.getElementById('search-bar').classList.toggle('hidden');
+      });
+
+      document.getElementById('product-search').addEventListener('input', () => {
+        renderProducts();
+      });
+
+      document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('active');
+            b.style.backgroundColor = 'var(--bg-primary)';
+          });
+          btn.classList.add('active');
+          btn.style.backgroundColor = 'var(--accent-primary)';
+          btn.style.color = 'white';
+          renderProducts(btn.getAttribute('data-category'));
+        });
+      });
+
+      document.querySelectorAll('.testimonial-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          clearInterval(testimonialInterval);
+          currentTestimonial = parseInt(dot.getAttribute('data-index'));
+          const track = document.getElementById('testimonial-track');
+          track.style.transform = translateX(-${currentTestimonial * 100}%);
+          
+          document.querySelectorAll('.testimonial-dot').forEach((d, i) => {
+            if (i === currentTestimonial) {
+              d.classList.add('active');
+              d.style.backgroundColor = 'var(--accent-primary)';
+            } else {
+              d.classList.remove('active');
+              d.style.backgroundColor = 'var(--accent-secondary)';
+            }
+          });
+          
+          testimonialInterval = setInterval(rotateTestimonial, 5000);
+        });
+      });
+
+      document.getElementById('chatbot-toggle').addEventListener('click', () => {
+        document.getElementById('chatbot-window').classList.toggle('active');
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        if (!message) return;
+        
+        const messagesDiv = document.getElementById('chat-messages');
+        messagesDiv.innerHTML += `
+          <div class="mb-4 text-right">
+            <div class="inline-block p-3 rounded-lg" style="background-color: var(--accent-primary); color: white;">
+              <p>${message}</p>
+            </div>
+          </div>
+        `;
+        
+        setTimeout(() => {
+          messagesDiv.innerHTML += `
+            <div class="mb-4">
+              <div class="inline-block p-3 rounded-lg" style="background-color: var(--bg-secondary);">
+                <p>${currentLang === 'id' ? 'Terima kasih atas pesan Anda! Tim kami akan segera menghubungi Anda.' : 'Thank you for your message! Our team will contact you soon.'}</p>
+              </div>
+            </div>
+          `;
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }, 1000);
+        
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      });
+
+      document.getElementById('close-modal').addEventListener('click', () => {
+        const modal = document.getElementById('product-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.getElementById('order-form').reset();
+        document.getElementById('order-form-message').classList.add('hidden');
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (allRecords.length >= 999) {
+          const messageDiv = document.getElementById('contact-form-message');
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Maaf, batas maksimum 999 pesan telah tercapai. Silakan hubungi kami melalui email atau telepon.' :
+            'Sorry, maximum limit of 999 messages reached. Please contact us via email or phone.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+          return;
+        }
+        
+        const submitBtn = document.getElementById('contact-submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+        submitBtn.disabled = true;
+        
+        const formData = {
+          id: 'contact_' + Date.now(),
+          type: 'contact',
+          name: document.getElementById('contact-name').value,
+          email: document.getElementById('contact-email-input').value,
+          phone: '',
+          message: document.getElementById('contact-message').value,
+          rating: 0,
+          product_id: '',
+          product_name: '',
+          size: '',
+          quantity: 0,
+          timestamp: new Date().toISOString()
+        };
+        
+        const result = await window.dataSdk.create(formData);
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        const messageDiv = document.getElementById('contact-form-message');
+        if (result.isOk) {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Pesan berhasil dikirim! Kami akan segera menghubungi Anda.' :
+            'Message sent successfully! We will contact you soon.';
+          messageDiv.style.backgroundColor = '#EFE';
+          messageDiv.style.color = '#060';
+          messageDiv.classList.remove('hidden');
+          document.getElementById('contact-form').reset();
+          setTimeout(() => messageDiv.classList.add('hidden'), 5000);
+        } else {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Terjadi kesalahan. Silakan coba lagi.' :
+            'An error occurred. Please try again.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('.rating-star').forEach(star => {
+        star.addEventListener('click', () => {
+          selectedRating = parseInt(star.getAttribute('data-rating'));
+          document.getElementById('feedback-rating-value').value = selectedRating;
+          
+          document.querySelectorAll('.rating-star').forEach((s, index) => {
+            if (index < selectedRating) {
+              s.textContent = '★';
+              s.style.color = 'var(--accent-primary)';
+            } else {
+              s.textContent = '☆';
+              s.style.color = 'var(--text-primary)';
+            }
+          });
+        });
+      });
+
+      document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (allRecords.length >= 999) {
+          const messageDiv = document.getElementById('feedback-form-message');
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Maaf, batas maksimum 999 masukan telah tercapai.' :
+            'Sorry, maximum limit of 999 feedbacks reached.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+          return;
+        }
+        
+        const submitBtn = document.getElementById('feedback-submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+        submitBtn.disabled = true;
+        
+        const formData = {
+          id: 'feedback_' + Date.now(),
+          type: 'feedback',
+          name: document.getElementById('feedback-name').value,
+          email: '',
+          phone: '',
+          message: document.getElementById('feedback-comment').value,
+          rating: selectedRating,
+          product_id: '',
+          product_name: '',
+          size: '',
+          quantity: 0,
+          timestamp: new Date().toISOString()
+        };
+        
+        const result = await window.dataSdk.create(formData);
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        const messageDiv = document.getElementById('feedback-form-message');
+        if (result.isOk) {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Terima kasih atas masukan Anda!' :
+            'Thank you for your feedback!';
+          messageDiv.style.backgroundColor = '#EFE';
+          messageDiv.style.color = '#060';
+          messageDiv.classList.remove('hidden');
+          document.getElementById('feedback-form').reset();
+          selectedRating = 0;
+          document.querySelectorAll('.rating-star').forEach(s => {
+            s.textContent = '☆';
+            s.style.color = 'var(--text-primary)';
+          });
+          setTimeout(() => messageDiv.classList.add('hidden'), 5000);
+        } else {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Terjadi kesalahan. Silakan coba lagi.' :
+            'An error occurred. Please try again.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('order-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (allRecords.length >= 999) {
+          const messageDiv = document.getElementById('order-form-message');
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Maaf, batas maksimum 999 pesanan telah tercapai. Silakan hubungi kami langsung.' :
+            'Sorry, maximum limit of 999 orders reached. Please contact us directly.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+          return;
+        }
+        
+        const submitBtn = document.getElementById('order-submit-btn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
+        submitBtn.disabled = true;
+        
+        const product = products.find(p => p.id === currentProductId);
+        const formData = {
+          id: 'order_' + Date.now(),
+          type: 'order',
+          name: document.getElementById('order-name').value,
+          email: document.getElementById('order-email').value,
+          phone: document.getElementById('order-phone').value,
+          message: '',
+          rating: 0,
+          product_id: currentProductId,
+          product_name: product.name,
+          size: document.getElementById('order-size').value,
+          quantity: parseInt(document.getElementById('order-quantity').value),
+          timestamp: new Date().toISOString()
+        };
+        
+        const result = await window.dataSdk.create(formData);
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        const messageDiv = document.getElementById('order-form-message');
+        if (result.isOk) {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Pesanan berhasil! Kami akan menghubungi Anda segera.' :
+            'Order placed successfully! We will contact you soon.';
+          messageDiv.style.backgroundColor = '#EFE';
+          messageDiv.style.color = '#060';
+          messageDiv.classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('close-modal').click();
+          }, 2000);
+        } else {
+          messageDiv.textContent = currentLang === 'id' ? 
+            'Terjadi kesalahan. Silakan coba lagi.' :
+            'An error occurred. Please try again.';
+          messageDiv.style.backgroundColor = '#FEE';
+          messageDiv.style.color = '#C00';
+          messageDiv.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('cta-button').addEventListener('click', () => {
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    window.openProductModal = openProductModal;
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ff212de5d9ec19',t:'MTc2MzM4MTQ3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
