@@ -1,1072 +1,963 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="h-full">
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pick and Loved - Toko online thrifting dengan koleksi fashion berkualitas dan harga terjangkau. Sustainable fashion, timeless style.">
-  <meta name="keywords" content="thrift store, thrifting, fashion, sustainable fashion, pre-loved clothes, vintage">
-  <title>Pick and Loved - Sustainable Thrift Fashion</title>
+  <title>Muhamad Lugina Hasan - Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <script src="/_sdk/element_sdk.js"></script>
   <style>
     body {
       box-sizing: border-box;
     }
     
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
     :root {
-      --bg-primary: #FAFAFA;
-      --bg-secondary: #FFFFFF;
-      --text-primary: #1A1A1A;
-      --accent-primary: #D4A574;
-      --accent-secondary: #8B7355;
+      --primary-blue: #3B82F6;
+      --light-blue: #60A5FA;
+      --sky-blue: #7DD3FC;
+      --deep-blue: #1E40AF;
+      --warm-brown: #92400E;
+      --light-brown: #D97706;
+      --cream: #FEF3C7;
     }
     
-    body.dark-mode {
-      --bg-primary: #1A1A1A;
-      --bg-secondary: #2D2D2D;
-      --text-primary: #FAFAFA;
-      --accent-primary: #D4A574;
-      --accent-secondary: #B8956A;
+    .font-fredoka { font-family: 'Fredoka', sans-serif; }
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    .font-nunito { font-family: 'Nunito', sans-serif; }
+    
+    html {
+      scroll-behavior: smooth;
     }
     
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background-color 0.3s ease, color 0.3s ease;
+    .gradient-bg {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #FEF3C7 100%);
     }
     
-    h1, h2, h3, h4 {
-      font-family: 'Playfair Display', serif;
+    .blob {
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      animation: blob-morph 8s ease-in-out infinite;
     }
     
-    .fade-in {
+    @keyframes blob-morph {
+      0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+      50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+      75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .slide-up {
+      animation: slideUp 0.6s ease-out forwards;
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
     }
     
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     
-    .parallax-bg {
-      background-attachment: fixed;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
-    .product-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .product-card:hover {
+    .hover-lift:hover {
       transform: translateY(-8px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.4);
     }
     
-    .chatbot-widget {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 1000;
+    .skill-bar {
+      background: linear-gradient(90deg, var(--primary-blue), var(--light-blue));
+      border-radius: 9999px;
+      height: 12px;
+      transition: width 1s ease-out;
     }
     
-    .chatbot-button {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--accent-primary);
+    .card-playful {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .card-playful:hover {
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+    }
+    
+    .nav-link {
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--primary-blue);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+      width: 60%;
+    }
+    
+    .nav-link:hover {
+      background: rgba(59, 130, 246, 0.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3B82F6, #1E40AF);
       color: white;
+      padding: 14px 32px;
+      border-radius: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: #3B82F6;
+      padding: 14px 32px;
+      border-radius: 16px;
+      font-weight: 600;
+      border: 2px solid #3B82F6;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background: #3B82F6;
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #3B82F6, #D97706);
+      border-radius: 4px;
+    }
+    
+    .decorative-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    
+    .portfolio-card {
+      overflow: hidden;
+      border-radius: 20px;
+      background: white;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .portfolio-card:hover {
+      transform: scale(1.02);
+    }
+    
+    .portfolio-card:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(30, 64, 175, 0.9));
+      opacity: 0;
+      transition: opacity 0.4s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #3B82F6, #60A5FA);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 28px;
+      width: 2px;
+      height: calc(100% - 20px);
+      background: linear-gradient(180deg, #3B82F6, #DBEAFE);
+    }
+    
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    
+    .mobile-menu {
+      transform: translateX(100%);
       transition: transform 0.3s ease;
     }
     
-    .chatbot-button:hover {
-      transform: scale(1.1);
+    .mobile-menu.active {
+      transform: translateX(0);
     }
     
-    .chatbot-window {
+    .contact-card {
+      background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+      border-radius: 20px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(59, 130, 246, 0.2);
+    }
+    
+    .wave-divider {
       position: absolute;
-      bottom: 80px;
-      right: 0;
-      width: 350px;
-      height: 450px;
-      background: var(--bg-secondary);
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-      display: none;
-      flex-direction: column;
+      bottom: 0;
+      left: 0;
+      width: 100%;
       overflow: hidden;
+      line-height: 0;
     }
     
-    .chatbot-window.active {
-      display: flex;
-    }
-    
-    .testimonial-carousel {
-      overflow: hidden;
+    .wave-divider svg {
       position: relative;
-    }
-    
-    .testimonial-track {
-      display: flex;
-      transition: transform 0.5s ease;
-    }
-    
-    .testimonial-item {
-      min-width: 100%;
-      padding: 0 20px;
-    }
-    
-    .counter-number {
-      font-size: 3rem;
-      font-weight: 700;
-      color: var(--accent-primary);
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
     }
     
     @media (max-width: 768px) {
-      .chatbot-window {
-        width: 90vw;
-        right: 5vw;
+      .wave-divider svg {
+        height: 40px;
       }
-      
-      .counter-number {
-        font-size: 2rem;
-      }
-    }
-    
-    .loading-spinner {
-      border: 3px solid rgba(212, 165, 116, 0.3);
-      border-top: 3px solid var(--accent-primary);
-      border-radius: 50%;
-      width: 20px;
-      height: 20px;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
- <body>
-  <header class="sticky top-0 z-50 bg-white dark:bg-gray-900 shadow-md transition-colors duration-300" style="background-color: var(--bg-secondary);">
-   <nav class="container mx-auto px-6 py-4">
-    <div class="flex items-center justify-between">
-     <div class="flex items-center space-x-2">
-      <svg class="w-8 h-8" style="color: var(--accent-primary);" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" />
-      </svg>
-      <h1 class="text-2xl font-bold" id="store-name-header">Pick and Loved</h1>
-     </div>
-     <div class="hidden md:flex items-center space-x-8"><a href="#home" class="nav-link hover:opacity-70 transition-opacity">Home</a> <a href="#products" class="nav-link hover:opacity-70 transition-opacity">Products</a> <a href="#about" class="nav-link hover:opacity-70 transition-opacity">About</a> <a href="#testimonials" class="nav-link hover:opacity-70 transition-opacity">Testimonials</a> <a href="#contact" class="nav-link hover:opacity-70 transition-opacity">Contact</a>
-     </div>
-     <div class="flex items-center space-x-4"><button id="search-toggle" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
-       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-       </svg></button> <button id="mobile-menu-toggle" class="md:hidden p-2">
-       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+ <body class="h-full font-nunito gradient-bg overflow-auto">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Decorative Elements -->
+   <div class="decorative-circle w-96 h-96 bg-blue-400 -top-48 -right-48 fixed"></div>
+   <div class="decorative-circle w-64 h-64 bg-amber-400 top-1/2 -left-32 fixed"></div>
+   <div class="decorative-circle w-48 h-48 bg-blue-300 bottom-20 right-20 fixed"></div><!-- Header / Navigation -->
+   <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo --> <a href="#home" class="flex items-center gap-2 group">
+       <div class="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-fredoka font-bold text-lg md:text-xl shadow-lg group-hover:scale-110 transition-transform">
+        L
+       </div><span class="font-fredoka font-semibold text-lg md:text-xl text-gray-800 hidden sm:block" id="nav-logo-text">Lugina</span> </a> <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-2"><a href="#home" class="nav-link font-poppins font-medium text-gray-700">Home</a> <a href="#about" class="nav-link font-poppins font-medium text-gray-700">About</a> <a href="#skills" class="nav-link font-poppins font-medium text-gray-700">Skills</a> <a href="#portfolio" class="nav-link font-poppins font-medium text-gray-700">Portfolio</a> <a href="#experience" class="nav-link font-poppins font-medium text-gray-700">Experience</a> <a href="#contact" class="nav-link font-poppins font-medium text-gray-700">Contact</a>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl hover:bg-blue-50 transition-colors">
+       <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
        </svg></button>
      </div>
-    </div>
-    <div id="search-bar" class="mt-4 hidden"><input type="text" id="product-search" placeholder="Search products..." class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);">
-    </div>
-    <div id="mobile-menu" class="md:hidden mt-4 hidden">
-     <div class="flex flex-col space-y-3"><a href="#home" class="nav-link hover:opacity-70 transition-opacity">Home</a> <a href="#products" class="nav-link hover:opacity-70 transition-opacity">Products</a> <a href="#about" class="nav-link hover:opacity-70 transition-opacity">About</a> <a href="#testimonials" class="nav-link hover:opacity-70 transition-opacity">Testimonials</a> <a href="#contact" class="nav-link hover:opacity-70 transition-opacity">Contact</a>
-     </div>
-    </div>
-   </nav>
-  </header>
-  <main>
-   <section id="home" class="relative min-h-screen flex items-center justify-center parallax-bg" style="background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);">
-    <div class="absolute inset-0 bg-black opacity-20"></div>
-    <div class="container mx-auto px-6 text-center relative z-10 text-white">
-     <h2 class="text-5xl md:text-7xl font-bold mb-6 fade-in" id="hero-title">Discover Unique Thrift Treasures</h2>
-     <p class="text-xl md:text-2xl mb-8 fade-in" id="hero-subtitle">Quality pre-loved fashion at amazing prices</p>
-     <p class="text-lg mb-12 fade-in" id="tagline-text">Sustainable Fashion, Timeless Style</p><button id="cta-button" class="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 fade-in"> Shop Now </button>
-    </div>
-   </section>
-   <section class="py-20" style="background-color: var(--bg-secondary);">
-    <div class="container mx-auto px-6">
-     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-      <div class="fade-in">
-       <div class="counter-number" data-target="5000">
-        0
-       </div>
-       <p class="text-lg mt-2">Produk Terjual</p>
-      </div>
-      <div class="fade-in">
-       <div class="counter-number" data-target="2500">
-        0
-       </div>
-       <p class="text-lg mt-2">Pelanggan Puas</p>
-      </div>
-      <div class="fade-in">
-       <div class="counter-number" data-target="98">
-        0
-       </div>
-       <p class="text-lg mt-2">% Kepuasan</p>
-      </div>
-      <div class="fade-in">
-       <div class="counter-number" data-target="150">
-        0
-       </div>
-       <p class="text-lg mt-2">Item Baru Mingguan</p>
+    </nav><!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-white shadow-2xl md:hidden z-50">
+     <div class="p-6"><button id="close-menu-btn" class="absolute top-4 right-4 p-2 rounded-xl hover:bg-gray-100 transition-colors">
+       <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+      <div class="mt-12 flex flex-col gap-4"><a href="#home" class="nav-link font-poppins font-medium text-gray-700 text-lg">Home</a> <a href="#about" class="nav-link font-poppins font-medium text-gray-700 text-lg">About</a> <a href="#skills" class="nav-link font-poppins font-medium text-gray-700 text-lg">Skills</a> <a href="#portfolio" class="nav-link font-poppins font-medium text-gray-700 text-lg">Portfolio</a> <a href="#experience" class="nav-link font-poppins font-medium text-gray-700 text-lg">Experience</a> <a href="#contact" class="nav-link font-poppins font-medium text-gray-700 text-lg">Contact</a>
       </div>
      </div>
     </div>
-   </section>
-   <section id="about" class="py-20" style="background-color: var(--bg-primary);">
-    <div class="container mx-auto px-6">
-     <div class="max-w-4xl mx-auto text-center fade-in">
-      <h2 class="text-4xl md:text-5xl font-bold mb-6">Tentang Pick and Loved</h2>
-      <p class="text-lg leading-relaxed mb-8">Kami adalah toko thrift terpilih yang didedikasikan untuk menghadirkan potongan fashion pre-loved terbaik. Setiap item dipilih dengan hati-hati, diperiksa kualitasnya, dan dibersihkan untuk memastikan Anda hanya menerima yang terbaik. Misi kami adalah membuat fashion berkelanjutan dapat diakses sambil membantu Anda mengekspresikan gaya unik Anda.</p>
-      <div class="grid md:grid-cols-3 gap-8 mt-12">
-       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
-        <div class="text-4xl mb-4">
-         ♻️
-        </div>
-        <h3 class="text-xl font-semibold mb-2">Berkelanjutan</h3>
-        <p>Pilihan fashion ramah lingkungan</p>
+   </header><!-- Mobile Menu Overlay -->
+   <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+     <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Text Content -->
+      <div class="slide-up text-center lg:text-left order-2 lg:order-1">
+       <div class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full mb-6"><span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span> <span class="font-poppins font-medium text-sm">Available for opportunities</span>
        </div>
-       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
-        <div class="text-4xl mb-4">
-         ✨
-        </div>
-        <h3 class="text-xl font-semibold mb-2">Kualitas</h3>
-        <p>Item yang dipilih dengan hati-hati</p>
+       <h1 class="font-fredoka font-bold text-4xl sm:text-5xl lg:text-6xl text-gray-800 mb-4 leading-tight" id="hero-name">Halo! Saya <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">Muhamad Lugina Hasan</span></h1>
+       <p class="font-poppins font-semibold text-xl sm:text-2xl text-amber-600 mb-6" id="hero-tagline">Siswa SMAN 1 Subang | Ketua Seksi Bidang 7 OSIS 🎓</p>
+       <p class="font-nunito text-gray-600 text-lg mb-8 max-w-lg mx-auto lg:mx-0" id="hero-description">Lahir di Ciamis, 29 Januari 2007. Seorang pelajar yang antusias, kreatif, dan bersemangat untuk terus belajar dan berkembang.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><a href="#portfolio" class="btn-primary font-poppins inline-flex items-center justify-center gap-2"> <span>Lihat Portofolio</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a> <a href="#contact" class="btn-secondary font-poppins inline-flex items-center justify-center gap-2"> <span>Hubungi Saya</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+         </svg></a>
+       </div><!-- Social Links -->
+       <div class="flex gap-4 mt-8 justify-center lg:justify-start"><a href="https://instagram.com/luglna" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="mailto:muhamadlugina29@gmail.com" class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg></a> <a href="https://wa.me/6283150990623" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white hover:scale-110 transition-transform shadow-lg">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg></a>
        </div>
-       <div class="p-6 rounded-lg" style="background-color: var(--bg-secondary);">
-        <div class="text-4xl mb-4">
-         💰
-        </div>
-        <h3 class="text-xl font-semibold mb-2">Terjangkau</h3>
-        <p>Harga bagus untuk semua</p>
-       </div>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section id="products" class="py-20" style="background-color: var(--bg-secondary);">
-    <div class="container mx-auto px-6">
-     <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Koleksi Kami</h2>
-     <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in"><button class="filter-btn px-6 py-2 rounded-full font-medium transition-all active" data-category="all" style="background-color: var(--accent-primary); color: white;"> Semua </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="tops" style="background-color: var(--bg-primary);"> Atasan </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="bottoms" style="background-color: var(--bg-primary);"> Bawahan </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="dresses" style="background-color: var(--bg-primary);"> Dress </button> <button class="filter-btn px-6 py-2 rounded-full font-medium transition-all" data-category="outerwear" style="background-color: var(--bg-primary);"> Jaket </button>
-     </div>
-     <div id="products-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
-     </div>
-    </div>
-   </section>
-   <section id="testimonials" class="py-20" style="background-color: var(--bg-primary);">
-    <div class="container mx-auto px-6">
-     <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Apa Kata Pelanggan Kami</h2>
-     <div class="max-w-4xl mx-auto">
-      <div class="testimonial-carousel">
-       <div class="testimonial-track" id="testimonial-track">
-        <div class="testimonial-item">
-         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
-          <div class="text-5xl mb-4">
-           ⭐⭐⭐⭐⭐
-          </div>
-          <p class="text-lg mb-4 italic">"Amazing quality and great prices! I found the perfect vintage jacket here."</p>
-          <p class="font-semibold">- Sarah M.</p>
+      </div><!-- Profile Image -->
+      <div class="slide-up order-1 lg:order-2 flex justify-center" style="animation-delay: 0.2s;">
+       <div class="relative"><!-- Decorative Blobs -->
+        <div class="absolute -inset-4 bg-gradient-to-br from-blue-400 to-amber-400 blob opacity-30 blur-xl"></div>
+        <div class="absolute -inset-8 bg-gradient-to-tl from-blue-500 to-blue-300 blob opacity-20 blur-2xl" style="animation-delay: -4s;"></div><!-- Profile Container -->
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl overflow-hidden shadow-2xl float-animation">
+         <div class="absolute inset-0 bg-gradient-to-br from-blue-500 via-blue-400 to-amber-400"></div><!-- Avatar Illustration -->
+         <div class="absolute inset-4 bg-white rounded-2xl flex items-center justify-center">
+          <svg viewbox="0 0 200 200" class="w-full h-full p-4"><!-- Background Circle --> <circle cx="100" cy="100" r="90" fill="#DBEAFE" /> <!-- Body --> <ellipse cx="100" cy="175" rx="50" ry="35" fill="#3B82F6" /> <!-- Neck --> <rect x="85" y="125" width="30" height="25" rx="5" fill="#F5D0C5" /> <!-- Face --> <circle cx="100" cy="85" r="50" fill="#F5D0C5" /> <!-- Hair --> <ellipse cx="100" cy="55" rx="45" ry="35" fill="#1E293B" /> <ellipse cx="60" cy="70" rx="15" ry="25" fill="#1E293B" /> <ellipse cx="140" cy="70" rx="15" ry="25" fill="#1E293B" /> <!-- Eyes --> <ellipse cx="80" cy="85" rx="8" ry="10" fill="white" /> <ellipse cx="120" cy="85" rx="8" ry="10" fill="white" /> <circle cx="82" cy="87" r="5" fill="#1E293B" /> <circle cx="122" cy="87" r="5" fill="#1E293B" /> <circle cx="84" cy="85" r="2" fill="white" /> <circle cx="124" cy="85" r="2" fill="white" /> <!-- Eyebrows --> <path d="M70 70 Q80 65 90 70" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round" /> <path d="M110 70 Q120 65 130 70" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Nose --> <path d="M100 90 Q105 100 100 105" stroke="#DEB5A7" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Smile --> <path d="M85 115 Q100 130 115 115" stroke="#1E293B" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Ears --> <ellipse cx="50" cy="85" rx="8" ry="12" fill="#F5D0C5" /> <ellipse cx="150" cy="85" rx="8" ry="12" fill="#F5D0C5" /> <!-- Collar --> <path d="M70 150 L100 170 L130 150" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+          </svg>
+         </div><!-- Floating Elements -->
+         <div class="absolute -top-4 -right-4 w-16 h-16 bg-amber-400 rounded-2xl flex items-center justify-center shadow-lg transform rotate-12 animate-bounce" style="animation-duration: 3s;"><span class="text-2xl">🎓</span>
          </div>
-        </div>
-        <div class="testimonial-item">
-         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
-          <div class="text-5xl mb-4">
-           ⭐⭐⭐⭐⭐
-          </div>
-          <p class="text-lg mb-4 italic">"Love the sustainable approach! Every piece is unique and well-maintained."</p>
-          <p class="font-semibold">- David L.</p>
-         </div>
-        </div>
-        <div class="testimonial-item">
-         <div class="p-8 rounded-lg text-center" style="background-color: var(--bg-secondary);">
-          <div class="text-5xl mb-4">
-           ⭐⭐⭐⭐⭐
-          </div>
-          <p class="text-lg mb-4 italic">"Best thrift store online! Fast shipping and excellent customer service."</p>
-          <p class="font-semibold">- Emma K.</p>
+         <div class="absolute -bottom-2 -left-2 w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center shadow-lg transform -rotate-12 animate-bounce" style="animation-duration: 4s;"><span class="text-xl">💼</span>
          </div>
         </div>
        </div>
       </div>
-      <div class="flex justify-center mt-6 space-x-2"><button class="testimonial-dot w-3 h-3 rounded-full active" data-index="0" style="background-color: var(--accent-primary);"></button> <button class="testimonial-dot w-3 h-3 rounded-full" data-index="1" style="background-color: var(--accent-secondary);"></button> <button class="testimonial-dot w-3 h-3 rounded-full" data-index="2" style="background-color: var(--accent-secondary);"></button>
-      </div>
      </div>
+    </div><!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><a href="#about" class="flex flex-col items-center text-gray-500 hover:text-blue-500 transition-colors"> <span class="font-poppins text-sm mb-2">Scroll Down</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg></a>
     </div>
-   </section>
-   <section id="contact" class="py-20" style="background-color: var(--bg-secondary);">
-    <div class="container mx-auto px-6">
-     <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 fade-in">Hubungi Kami</h2>
-      <div class="grid md:grid-cols-2 gap-12">
-       <div class="fade-in">
-        <h3 class="text-2xl font-semibold mb-6">Informasi Kontak</h3>
-        <div class="space-y-4">
-         <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-           </svg>
-          </div>
-          <div>
-           <p class="font-semibold">Email</p>
-           <p id="contact-email-value">pickandloved@gmail.com</p>
-          </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block font-poppins font-semibold text-blue-500 text-sm uppercase tracking-wider mb-4">Tentang Saya</span>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-800 section-title">Kenali Saya Lebih Dekat</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- About Image/Illustration -->
+      <div class="relative">
+       <div class="card-playful p-6 sm:p-8">
+        <div class="grid grid-cols-2 gap-4">
+         <div class="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-6 text-center"><span class="text-4xl mb-2 block">🏫</span>
+          <h4 class="font-poppins font-semibold text-gray-800">Pendidikan</h4>
+          <p class="font-nunito text-gray-600 text-sm mt-1">SMAN 1 Subang</p>
          </div>
-         <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
-           </svg>
-          </div>
-          <div>
-           <p class="font-semibold">Instagram</p>
-           <p id="contact-instagram-value">@picknloved</p>
-          </div>
+         <div class="bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl p-6 text-center"><span class="text-4xl mb-2 block">📅</span>
+          <h4 class="font-poppins font-semibold text-gray-800">Lahir</h4>
+          <p class="font-nunito text-gray-600 text-sm mt-1">29 Jan 2007</p>
          </div>
-         <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: var(--accent-primary);">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-           </svg>
-          </div>
-          <div>
-           <p class="font-semibold">Telepon</p>
-           <p id="contact-phone-value">0831-2901-0700</p>
-          </div>
+         <div class="bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-6 text-center"><span class="text-4xl mb-2 block">🏆</span>
+          <h4 class="font-poppins font-semibold text-gray-800">Organisasi</h4>
+          <p class="font-nunito text-gray-600 text-sm mt-1">OSIS</p>
          </div>
-        </div>
-        <div class="mt-8">
-         <h4 class="text-xl font-semibold mb-4">Bagikan ke Teman</h4>
-         <div class="flex space-x-4"><button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank', 'noopener,noreferrer')">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-           </svg></button> <button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&amp;text=Check out Pick and Loved!', '_blank', 'noopener,noreferrer')">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-           </svg></button> <button class="w-12 h-12 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity" style="background-color: var(--accent-primary);" onclick="window.open('https://wa.me/?text=' + encodeURIComponent('Check out Pick and Loved! ' + window.location.href), '_blank', 'noopener,noreferrer')">
-           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-           </svg></button>
+         <div class="bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-6 text-center"><span class="text-4xl mb-2 block">🎯</span>
+          <h4 class="font-poppins font-semibold text-gray-800">Kelas</h4>
+          <p class="font-nunito text-gray-600 text-sm mt-1">XII-1</p>
          </div>
         </div>
        </div>
-       <div class="fade-in">
-        <form id="contact-form" class="space-y-4">
-         <div><label class="block mb-2 font-medium">Nama</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-         </div>
-         <div><label class="block mb-2 font-medium">Email</label> <input type="email" id="contact-email-input" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-         </div>
-         <div><label class="block mb-2 font-medium">Pesan</label> <textarea id="contact-message" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"></textarea>
-         </div><button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Kirim Pesan </button>
-         <div id="contact-form-message" class="hidden p-3 rounded-lg text-center"></div>
-        </form>
-       </div>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="py-20" style="background-color: var(--bg-primary);">
-    <div class="container mx-auto px-6">
-     <div class="max-w-2xl mx-auto">
-      <h2 class="text-4xl font-bold text-center mb-12 fade-in">Bagikan Masukan Anda</h2>
-      <form id="feedback-form" class="space-y-6 fade-in">
-       <div><label class="block mb-2 font-medium">Nama Anda</label> <input type="text" id="feedback-name" required class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);">
-       </div>
-       <div><label class="block mb-2 font-medium">Rating</label>
-        <div class="flex space-x-2"><button type="button" class="rating-star text-4xl" data-rating="1">☆</button> <button type="button" class="rating-star text-4xl" data-rating="2">☆</button> <button type="button" class="rating-star text-4xl" data-rating="3">☆</button> <button type="button" class="rating-star text-4xl" data-rating="4">☆</button> <button type="button" class="rating-star text-4xl" data-rating="5">☆</button>
-        </div><input type="hidden" id="feedback-rating-value" required>
-       </div>
-       <div><label class="block mb-2 font-medium">Masukan Anda</label> <textarea id="feedback-comment" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none transition-colors" style="border-color: var(--accent-primary); background-color: var(--bg-secondary);"></textarea>
-       </div><button type="submit" id="feedback-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Kirim Masukan </button>
-       <div id="feedback-form-message" class="hidden p-3 rounded-lg text-center"></div>
-      </form>
-     </div>
-    </div>
-   </section>
-  </main>
-  <footer class="py-12" style="background-color: var(--bg-secondary);">
-   <div class="container mx-auto px-6">
-    <div class="grid md:grid-cols-4 gap-8 mb-8">
-     <div>
-      <h3 class="text-xl font-bold mb-4" id="footer-store-name">Pick and Loved</h3>
-      <p>Fashion berkelanjutan untuk semua</p>
-     </div>
-     <div>
-      <h4 class="font-semibold mb-4">Tautan Cepat</h4>
-      <ul class="space-y-2">
-       <li><a href="#home" class="hover:opacity-70 transition-opacity">Beranda</a></li>
-       <li><a href="#products" class="hover:opacity-70 transition-opacity">Produk</a></li>
-       <li><a href="#about" class="hover:opacity-70 transition-opacity">Tentang</a></li>
-       <li><a href="#contact" class="hover:opacity-70 transition-opacity">Kontak</a></li>
-      </ul>
-     </div>
-     <div>
-      <h4 class="font-semibold mb-4">Kategori</h4>
-      <ul class="space-y-2">
-       <li><a href="#products" class="hover:opacity-70 transition-opacity">Atasan</a></li>
-       <li><a href="#products" class="hover:opacity-70 transition-opacity">Bawahan</a></li>
-       <li><a href="#products" class="hover:opacity-70 transition-opacity">Dress</a></li>
-       <li><a href="#products" class="hover:opacity-70 transition-opacity">Jaket</a></li>
-      </ul>
-     </div>
-     <div>
-      <h4 class="font-semibold mb-4">Ikuti Kami</h4>
-      <div class="flex space-x-4"><a href="https://instagram.com/picknloved" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">
-        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
-        </svg></a> <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:opacity-70 transition-opacity">
-        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-        </svg></a>
-      </div>
-     </div>
-    </div>
-    <div class="border-t pt-8 text-center" style="border-color: var(--accent-secondary);">
-     <p id="footer-copyright">© 2024 Pick and Loved. All rights reserved.</p>
-    </div>
-   </div>
-  </footer>
-  <div class="chatbot-widget">
-   <div class="chatbot-window" id="chatbot-window">
-    <div class="p-4 font-semibold text-white" style="background-color: var(--accent-primary);">
-     Chat dengan Kami
-    </div>
-    <div class="flex-1 p-4 overflow-y-auto" id="chat-messages" style="background-color: var(--bg-primary);">
-     <div class="mb-4 p-3 rounded-lg" style="background-color: var(--bg-secondary);">
-      <p>Halo! Bagaimana kami bisa membantu Anda hari ini?</p>
-     </div>
-    </div>
-    <div class="p-4 border-t" style="border-color: var(--accent-secondary); background-color: var(--bg-secondary);">
-     <form id="chat-form" class="flex space-x-2"><input type="text" id="chat-input" placeholder="Ketik pesan..." class="flex-1 px-4 py-2 rounded-lg border focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"> <button type="submit" class="px-4 py-2 rounded-lg text-white font-semibold" style="background-color: var(--accent-primary);"> Kirim </button>
-     </form>
-    </div>
-   </div><button class="chatbot-button" id="chatbot-toggle">
-    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-    </svg></button>
-  </div>
-  <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
-   <div class="rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto" style="background-color: var(--bg-secondary);">
-    <div class="p-6">
-     <div class="flex justify-between items-start mb-6">
-      <h3 id="modal-product-name" class="text-3xl font-bold"></h3><button id="close-modal" class="text-3xl hover:opacity-70">×</button>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8">
+      </div><!-- About Text -->
       <div>
-       <div id="modal-product-image" class="w-full h-96 rounded-lg flex items-center justify-center text-6xl" style="background-color: var(--bg-primary);"></div>
-      </div>
-      <div>
-       <p id="modal-product-price" class="text-3xl font-bold mb-4" style="color: var(--accent-primary);"></p>
-       <div class="mb-4"><span class="font-semibold">Kualitas:</span> <span id="modal-product-quality" class="ml-2"></span>
+       <h3 class="font-fredoka font-bold text-2xl sm:text-3xl text-gray-800 mb-6" id="about-title">Siswa Bersemangat dengan Jiwa Kepemimpinan 🌟</h3>
+       <p class="font-nunito text-gray-600 text-lg leading-relaxed mb-6" id="about-description">Saya adalah siswa kelas XII-1 di SMAN 1 Subang yang lahir di Ciamis. Selama masa SMA, saya aktif berorganisasi dan dipercaya menjabat sebagai <strong class="text-blue-600">Ketua Seksi Bidang 7 OSIS</strong>. Pengalaman ini mengajarkan saya tentang kepemimpinan, kerja sama tim, dan tanggung jawab.</p>
+       <p class="font-nunito text-gray-600 text-lg leading-relaxed mb-8">Saya percaya bahwa setiap pengalaman adalah pembelajaran berharga. Dengan semangat yang tinggi, saya terus mengembangkan diri dan berkontribusi positif untuk lingkungan sekitar.</p><!-- Quick Facts -->
+       <div class="flex flex-wrap gap-3"><span class="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-poppins font-medium text-sm"> <span>📍</span> Ciamis </span> <span class="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full font-poppins font-medium text-sm"> <span>🎂</span> 17 Tahun </span> <span class="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full font-poppins font-medium text-sm"> <span>📚</span> Pelajar </span> <span class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-2 rounded-full font-poppins font-medium text-sm"> <span>��</span> Leader </span>
        </div>
-       <div class="mb-4"><span class="font-semibold">Kategori:</span> <span id="modal-product-category" class="ml-2"></span>
-       </div>
-       <p id="modal-product-description" class="mb-6 leading-relaxed"></p>
-       <form id="order-form" class="space-y-4">
-        <div><label class="block mb-2 font-medium">Nama Anda</label> <input type="text" id="order-name" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-        </div>
-        <div><label class="block mb-2 font-medium">Email</label> <input type="email" id="order-email" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-        </div>
-        <div><label class="block mb-2 font-medium">Telepon</label> <input type="tel" id="order-phone" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-        </div>
-        <div><label class="block mb-2 font-medium">Ukuran</label> <select id="order-size" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);"> <option value="S">S</option> <option value="M">M</option> <option value="L">L</option> <option value="XL">XL</option> </select>
-        </div>
-        <div><label class="block mb-2 font-medium">Jumlah</label> <input type="number" id="order-quantity" min="1" value="1" required class="w-full px-4 py-2 rounded-lg border-2 focus:outline-none" style="border-color: var(--accent-primary); background-color: var(--bg-primary);">
-        </div><button type="submit" id="order-submit-btn" class="w-full py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 flex items-center justify-center" style="background-color: var(--accent-primary);"> Pesan Sekarang </button>
-        <div id="order-form-message" class="hidden p-3 rounded-lg text-center"></div>
-       </form>
       </div>
      </div>
     </div>
-   </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-20 bg-white/50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block font-poppins font-semibold text-blue-500 text-sm uppercase tracking-wider mb-4">Keahlian</span>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-800 section-title">Kemampuan Saya</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Hard Skills -->
+      <div class="card-playful p-8">
+       <div class="flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xl">
+         💻
+        </div>
+        <h3 class="font-fredoka font-bold text-2xl text-gray-800">Hard Skills</h3>
+       </div>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-poppins font-semibold text-gray-700">HTML</span> <span class="font-nunito text-blue-500 font-bold">85%</span>
+         </div>
+         <div class="w-full bg-gray-200 rounded-full h-3">
+          <div class="skill-bar" style="width: 85%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-poppins font-semibold text-gray-700">CSS</span> <span class="font-nunito text-blue-500 font-bold">80%</span>
+         </div>
+         <div class="w-full bg-gray-200 rounded-full h-3">
+          <div class="skill-bar" style="width: 80%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-poppins font-semibold text-gray-700">JavaScript</span> <span class="font-nunito text-blue-500 font-bold">70%</span>
+         </div>
+         <div class="w-full bg-gray-200 rounded-full h-3">
+          <div class="skill-bar" style="width: 70%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-poppins font-semibold text-gray-700">Desain Grafis</span> <span class="font-nunito text-blue-500 font-bold">75%</span>
+         </div>
+         <div class="w-full bg-gray-200 rounded-full h-3">
+          <div class="skill-bar" style="width: 75%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="font-poppins font-semibold text-gray-700">Microsoft Office</span> <span class="font-nunito text-blue-500 font-bold">90%</span>
+         </div>
+         <div class="w-full bg-gray-200 rounded-full h-3">
+          <div class="skill-bar" style="width: 90%;"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Soft Skills -->
+      <div class="card-playful p-8">
+       <div class="flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl">
+         🌟
+        </div>
+        <h3 class="font-fredoka font-bold text-2xl text-gray-800">Soft Skills</h3>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div class="hover-lift bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">🗣️</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Komunikasi</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Mampu menyampaikan ide dengan jelas</p>
+        </div>
+        <div class="hover-lift bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">🤝</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Kerja Tim</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Kolaborasi efektif dalam kelompok</p>
+        </div>
+        <div class="hover-lift bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">💡</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Kreativitas</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Berpikir out of the box</p>
+        </div>
+        <div class="hover-lift bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">👑</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Kepemimpinan</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Memimpin dan menginspirasi</p>
+        </div>
+        <div class="hover-lift bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">⏰</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Manajemen Waktu</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Prioritas dan deadline</p>
+        </div>
+        <div class="hover-lift bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-2xl text-center"><span class="text-4xl mb-3 block">🎯</span>
+         <h4 class="font-poppins font-semibold text-gray-800">Problem Solving</h4>
+         <p class="font-nunito text-gray-600 text-sm mt-1">Solusi untuk setiap masalah</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Portfolio Section -->
+   <section id="portfolio" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block font-poppins font-semibold text-blue-500 text-sm uppercase tracking-wider mb-4">Portofolio</span>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-800 section-title">Karya &amp; Proyek Saya</h2>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center"><span class="text-6xl">🌐</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Website Portfolio</h4>
+          <p class="font-nunito text-sm opacity-90">HTML, CSS, JavaScript</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Website Portfolio Pribadi</h4>
+        <p class="font-nunito text-gray-600 mb-4">Website portfolio interaktif dengan desain modern dan responsif.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-poppins font-medium">HTML</span> <span class="px-3 py-1 bg-amber-100 text-amber-600 rounded-full text-xs font-poppins font-medium">CSS</span> <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-poppins font-medium">JS</span>
+        </div>
+       </div>
+      </div><!-- Project 2 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center"><span class="text-6xl">🎨</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Desain Poster</h4>
+          <p class="font-nunito text-sm opacity-90">Canva, Photoshop</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Desain Poster Kegiatan</h4>
+        <p class="font-nunito text-gray-600 mb-4">Koleksi desain poster untuk berbagai kegiatan OSIS dan sekolah.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-poppins font-medium">Canva</span> <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-poppins font-medium">Design</span>
+        </div>
+       </div>
+      </div><!-- Project 3 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center"><span class="text-6xl">📊</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Presentasi</h4>
+          <p class="font-nunito text-sm opacity-90">PowerPoint, Canva</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Presentasi Interaktif</h4>
+        <p class="font-nunito text-gray-600 mb-4">Template presentasi modern untuk keperluan akademik dan organisasi.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-poppins font-medium">PPT</span> <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-poppins font-medium">Canva</span>
+        </div>
+       </div>
+      </div><!-- Project 4 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center"><span class="text-6xl">📱</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Social Media</h4>
+          <p class="font-nunito text-sm opacity-90">Content Creation</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Konten Media Sosial</h4>
+        <p class="font-nunito text-gray-600 mb-4">Desain feed Instagram dan konten media sosial untuk OSIS.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-xs font-poppins font-medium">Instagram</span> <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-poppins font-medium">Content</span>
+        </div>
+       </div>
+      </div><!-- Project 5 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center"><span class="text-6xl">📝</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Dokumen</h4>
+          <p class="font-nunito text-sm opacity-90">Word, Excel</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Dokumentasi Kegiatan</h4>
+        <p class="font-nunito text-gray-600 mb-4">Laporan dan dokumentasi program kerja OSIS Bidang 7.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-poppins font-medium">Word</span> <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-poppins font-medium">Excel</span>
+        </div>
+       </div>
+      </div><!-- Project 6 -->
+      <div class="portfolio-card hover-lift">
+       <div class="relative h-48 bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center"><span class="text-6xl">🎬</span>
+        <div class="portfolio-overlay">
+         <div class="text-center text-white p-4">
+          <h4 class="font-poppins font-bold text-lg mb-2">Video Editing</h4>
+          <p class="font-nunito text-sm opacity-90">CapCut, Premiere</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6">
+        <h4 class="font-poppins font-bold text-xl text-gray-800 mb-2">Video Dokumentasi</h4>
+        <p class="font-nunito text-gray-600 mb-4">Video highlight dan dokumentasi kegiatan sekolah.</p>
+        <div class="flex gap-2"><span class="px-3 py-1 bg-black text-white rounded-full text-xs font-poppins font-medium">CapCut</span> <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-poppins font-medium">Video</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Experience Section -->
+   <section id="experience" class="py-20 bg-white/50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block font-poppins font-semibold text-blue-500 text-sm uppercase tracking-wider mb-4">Pengalaman</span>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-800 section-title">Perjalanan Saya</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12"><!-- Timeline -->
+      <div class="card-playful p-8">
+       <div class="flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xl">
+         🏆
+        </div>
+        <h3 class="font-fredoka font-bold text-2xl text-gray-800">Pengalaman Organisasi</h3>
+       </div>
+       <div class="space-y-8">
+        <div class="timeline-item"><span class="font-poppins font-semibold text-blue-500 text-sm">2023 - Sekarang</span>
+         <h4 class="font-poppins font-bold text-lg text-gray-800 mt-1">Ketua Seksi Bidang 7 OSIS</h4>
+         <p class="font-nunito text-gray-600 mt-2">Memimpin dan mengkoordinasikan program kerja Bidang 7 OSIS SMAN 1 Subang. Bertanggung jawab dalam pelaksanaan kegiatan dan koordinasi tim.</p>
+        </div>
+       </div>
+      </div><!-- Achievements -->
+      <div class="card-playful p-8">
+       <div class="flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white text-xl">
+         🌟
+        </div>
+        <h3 class="font-fredoka font-bold text-2xl text-gray-800">Prestasi &amp; Sertifikat</h3>
+       </div>
+       <div class="space-y-4">
+        <div class="hover-lift bg-gradient-to-r from-blue-50 to-blue-100 p-5 rounded-2xl border-l-4 border-blue-500">
+         <div class="flex items-start gap-4"><span class="text-3xl">🏅</span>
+          <div>
+           <h4 class="font-poppins font-bold text-gray-800">Ketua Seksi Bidang 7</h4>
+           <p class="font-nunito text-gray-600 text-sm mt-1">OSIS SMAN 1 Subang 2023/2024</p>
+          </div>
+         </div>
+        </div>
+        <div class="hover-lift bg-gradient-to-r from-amber-50 to-amber-100 p-5 rounded-2xl border-l-4 border-amber-500">
+         <div class="flex items-start gap-4"><span class="text-3xl">📜</span>
+          <div>
+           <h4 class="font-poppins font-bold text-gray-800">Sertifikat Kepemimpinan</h4>
+           <p class="font-nunito text-gray-600 text-sm mt-1">Pelatihan Dasar Kepemimpinan Siswa</p>
+          </div>
+         </div>
+        </div>
+        <div class="hover-lift bg-gradient-to-r from-green-50 to-green-100 p-5 rounded-2xl border-l-4 border-green-500">
+         <div class="flex items-start gap-4"><span class="text-3xl">🎓</span>
+          <div>
+           <h4 class="font-poppins font-bold text-gray-800">Siswa Aktif</h4>
+           <p class="font-nunito text-gray-600 text-sm mt-1">Partisipasi dalam kegiatan sekolah</p>
+          </div>
+         </div>
+        </div>
+        <div class="hover-lift bg-gradient-to-r from-purple-50 to-purple-100 p-5 rounded-2xl border-l-4 border-purple-500">
+         <div class="flex items-start gap-4"><span class="text-3xl">💻</span>
+          <div>
+           <h4 class="font-poppins font-bold text-gray-800">Web Development</h4>
+           <p class="font-nunito text-gray-600 text-sm mt-1">Pembelajaran mandiri HTML, CSS, JS</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block font-poppins font-semibold text-blue-500 text-sm uppercase tracking-wider mb-4">Kontak</span>
+      <h2 class="font-fredoka font-bold text-3xl sm:text-4xl lg:text-5xl text-gray-800 section-title">Mari Terhubung! 🤝</h2>
+      <p class="font-nunito text-gray-600 text-lg mt-8 max-w-2xl mx-auto">Tertarik untuk berkolaborasi atau sekadar ingin menyapa? Jangan ragu untuk menghubungi saya melalui kontak di bawah ini.</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto"><!-- Email --> <a href="mailto:muhamadlugina29@gmail.com" class="contact-card hover-lift group">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform shadow-lg">
+         📧
+        </div>
+        <div>
+         <h4 class="font-poppins font-bold text-gray-800">Email</h4>
+         <p class="font-nunito text-gray-600 text-sm" id="contact-email-display">muhamadlugina29@gmail.com</p>
+        </div>
+       </div></a> <!-- WhatsApp --> <a href="https://wa.me/6283150990623" target="_blank" rel="noopener noreferrer" class="contact-card hover-lift group">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform shadow-lg">
+         📱
+        </div>
+        <div>
+         <h4 class="font-poppins font-bold text-gray-800">WhatsApp</h4>
+         <p class="font-nunito text-gray-600 text-sm" id="contact-phone-display">083150990623</p>
+        </div>
+       </div></a> <!-- Instagram --> <a href="https://instagram.com/luglna" target="_blank" rel="noopener noreferrer" class="contact-card hover-lift group">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform shadow-lg">
+         📸
+        </div>
+        <div>
+         <h4 class="font-poppins font-bold text-gray-800">Instagram</h4>
+         <p class="font-nunito text-gray-600 text-sm">@luglna</p>
+        </div>
+       </div></a>
+     </div><!-- CTA Card -->
+     <div class="mt-16 max-w-2xl mx-auto">
+      <div class="card-playful p-8 sm:p-12 text-center bg-gradient-to-br from-blue-500 to-blue-700 text-white">
+       <h3 class="font-fredoka font-bold text-2xl sm:text-3xl mb-4">Siap Untuk Berkolaborasi? 🚀</h3>
+       <p class="font-nunito text-blue-100 mb-8">Saya selalu terbuka untuk peluang baru, proyek menarik, dan koneksi yang bermakna.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="mailto:muhamadlugina29@gmail.com" class="inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-2xl font-poppins font-bold hover:bg-blue-50 transition-colors shadow-lg"> <span>Kirim Email</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a> <a href="https://wa.me/6283150990623" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-green-500 text-white px-8 py-4 rounded-2xl font-poppins font-bold hover:bg-green-600 transition-colors shadow-lg"> <span>Chat WhatsApp</span>
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid md:grid-cols-3 gap-8 items-center"><!-- Logo & Description -->
+      <div class="text-center md:text-left">
+       <div class="flex items-center gap-3 justify-center md:justify-start mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-fredoka font-bold text-xl shadow-lg">
+         L
+        </div><span class="font-fredoka font-bold text-xl">Lugina</span>
+       </div>
+       <p class="font-nunito text-gray-400">Siswa SMAN 1 Subang | Ketua Seksi Bidang 7 OSIS</p>
+      </div><!-- Quick Links -->
+      <div class="text-center">
+       <h4 class="font-poppins font-bold text-lg mb-4">Quick Links</h4>
+       <div class="flex flex-wrap gap-4 justify-center"><a href="#home" class="font-nunito text-gray-400 hover:text-white transition-colors">Home</a> <a href="#about" class="font-nunito text-gray-400 hover:text-white transition-colors">About</a> <a href="#portfolio" class="font-nunito text-gray-400 hover:text-white transition-colors">Portfolio</a> <a href="#contact" class="font-nunito text-gray-400 hover:text-white transition-colors">Contact</a>
+       </div>
+      </div><!-- Social Links -->
+      <div class="text-center md:text-right">
+       <h4 class="font-poppins font-bold text-lg mb-4">Follow Me</h4>
+       <div class="flex gap-3 justify-center md:justify-end"><a href="https://instagram.com/luglna" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-white hover:scale-110 transition-transform">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="mailto:muhamadlugina29@gmail.com" class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white hover:scale-110 transition-transform">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg></a> <a href="https://wa.me/6283150990623" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white hover:scale-110 transition-transform">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <hr class="border-gray-800 my-8">
+     <div class="text-center">
+      <p class="font-nunito text-gray-500">© 2024 <span class="text-blue-400">Muhamad Lugina Hasan</span>. Made with 💙 in Subang, Indonesia</p>
+     </div>
+    </div>
+   </footer>
   </div>
   <script>
+    // Default configuration
     const defaultConfig = {
-      background_color: "#FAFAFA",
-      surface_color: "#FFFFFF",
-      text_color: "#1A1A1A",
-      accent_primary_color: "#D4A574",
-      accent_secondary_color: "#8B7355",
-      font_family: "Inter",
-      font_size: 16,
-      store_name: "Pick and Loved",
-      tagline: "Sustainable Fashion, Timeless Style",
-      hero_title: "Thrifting Products by Lugina Hasan",
-      hero_subtitle: "top-tier pieces, broke-friendly prices",
-      cta_button: "Shop Now",
-      contact_email: "pickandloved@gmail.com",
-      contact_instagram: "@picknloved",
-      contact_phone: "0831-2901-0700",
-      footer_text: "© 2024 Pick and Loved. All rights reserved."
+      hero_title: 'Muhamad Lugina Hasan',
+      hero_subtitle: 'Siswa SMAN 1 Subang | Ketua Seksi Bidang 7 OSIS 🎓',
+      about_description: 'Saya adalah siswa kelas XII-1 di SMAN 1 Subang yang lahir di Ciamis. Selama masa SMA, saya aktif berorganisasi dan dipercaya menjabat sebagai Ketua Seksi Bidang 7 OSIS. Pengalaman ini mengajarkan saya tentang kepemimpinan, kerja sama tim, dan tanggung jawab.',
+      contact_email: 'muhamadlugina29@gmail.com',
+      contact_phone: '083150990623',
+      primary_color: '#3B82F6',
+      secondary_color: '#D97706',
+      text_color: '#1F2937',
+      background_color: '#EFF6FF',
+      accent_color: '#1E40AF',
+      font_family: 'Fredoka',
+      font_size: 16
     };
-
-    let currentTestimonial = 0;
-    let testimonialInterval;
-    let selectedRating = 0;
-    let currentProductId = null;
-    let allRecords = [];
-
-    const products = [
-      { id: 'p1', name: 'Denim Jacket', price: 'Rp 130.000', category: 'outerwear', quality: 'excellent', description: 'Classic denim jacket in excellent condition. Perfect for layering.', image: Wrangler Denim Jackets Wrangler Jacket With Fur Wrangler Denim ...},
-      { id: 'p2', name: 'Floral Summer Dress', price: 'Rp 100.000', category: 'dresses', quality: 'good', description: 'Beautiful floral pattern dress, ideal for summer outings.', image:  Floral Summer Maxi Dress - Grace and Lace},
-      { id: 'p3', name: 'Cotton T-Shirt', price: 'Rp 85.000', category: 'tops', quality: 'excellent', description: 'Soft cotton t-shirt in various colors. Comfortable everyday wear.', image: Jual Plain T-Shirts Cotton On Pria Original Terbaru | ZALORA ...},
-      { id: 'p4', name: 'High-Waist Jeans', price: 'Rp 165.000', category: 'bottoms', quality: 'good', description: 'Trendy high-waist jeans with a flattering fit.', image: Super High-Rise Bootcut Jean | Splendid},
-      { id: 'p5', name: 'Leather Bomber', price: 'Rp 250.000', category: 'outerwear', quality: 'excellent', description: 'Genuine leather bomber jacket. A timeless piece.', image: Leather Bomber Jacket - Brown – Paul Fredrick},
-      { id: 'p6', name: 'Silk Blouse', price: 'Rp 85.000', category: 'tops', quality: 'good', description: 'Elegant silk blouse perfect for office or evening wear.', image: Women's Satin Blouse | UNIQLO ID},
-      { id: 'p7', name: 'Maxi Dress', price: 'Rp 110.000', category: 'dresses', quality: 'excellent', description: 'Flowing maxi dress with beautiful draping.', image: Dress Panjang Wanita Hardware Sleeveless Maxi Dress},
-      { id: 'p8', name: 'Cargo Pants', price: 'Rp 75.000', category: 'bottoms', quality: 'fair', description: 'Practical cargo pants with multiple pockets.', image: Cotton lyocell cargo pants - Men | MANGO Indonesia}
-    ];
-
-    function renderProducts(filter = 'all') {
-      const grid = document.getElementById('products-grid');
-      const searchTerm = document.getElementById('product-search').value.toLowerCase();
-      
-      const filtered = products.filter(p => {
-        const matchesCategory = filter === 'all' || p.category === filter;
-        const matchesSearch = p.name.toLowerCase().includes(searchTerm);
-        return matchesCategory && matchesSearch;
-      });
-      
-      grid.innerHTML = filtered.map(product => {
-        const qualityText = product.quality === 'excellent' ? 'Sangat Baik' : product.quality === 'good' ? 'Baik' : 'Cukup';
-        
-        const imageContent = product.image ? 
-          <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\\'text-8xl\\'>${product.emoji || '📦'}</div>';"> :
-          ${product.emoji};
-        
-        return `
-          <div class="product-card rounded-lg overflow-hidden shadow-lg fade-in" style="background-color: var(--bg-secondary);">
-            <div class="h-64 flex items-center justify-center text-8xl" style="background-color: var(--bg-primary);">
-              ${imageContent}
-            </div>
-            <div class="p-6">
-              <h3 class="text-xl font-semibold mb-2">${product.name}</h3>
-              <p class="text-2xl font-bold mb-2" style="color: var(--accent-primary);">${product.price}</p>
-              <p class="text-sm mb-4">${qualityText}</p>
-              <button onclick="openProductModal('${product.id}')" class="w-full py-2 rounded-lg font-semibold text-white transition-all hover:opacity-90" style="background-color: var(--accent-primary);">
-                Lihat Detail
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      
-      observeElements();
-    }
-
-    function openProductModal(productId) {
-      const product = products.find(p => p.id === productId);
-      if (!product) return;
-      
-      currentProductId = productId;
-      const modal = document.getElementById('product-modal');
-      
-      const qualityText = product.quality === 'excellent' ? 'Sangat Baik' : product.quality === 'good' ? 'Baik' : 'Cukup';
-      
-      const categoryText = product.category === 'tops' ? 'Atasan' : product.category === 'bottoms' ? 'Bawahan' : product.category === 'dresses' ? 'Dress' : 'Jaket';
-      
-      document.getElementById('modal-product-name').textContent = product.name;
-      document.getElementById('modal-product-price').textContent = product.price;
-      document.getElementById('modal-product-quality').textContent = qualityText;
-      document.getElementById('modal-product-category').textContent = categoryText;
-      document.getElementById('modal-product-description').textContent = product.description;
-      
-      const modalImage = document.getElementById('modal-product-image');
-      if (product.image) {
-        modalImage.innerHTML = <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.parentElement.textContent='${product.emoji || '📦'}';">;
-      } else {
-        modalImage.textContent = product.emoji;
-      }
-      
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function observeElements() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+    
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero section
+          const heroName = document.getElementById('hero-name');
+          if (heroName) {
+            heroName.innerHTML = `Halo! Saya <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">${config.hero_title || defaultConfig.hero_title}</span>`;
           }
-        });
-      }, { threshold: 0.1 });
-      
-      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-    }
-
-    function animateCounters() {
-      document.querySelectorAll('.counter-number').forEach(counter => {
-        const target = parseInt(counter.getAttribute('data-target'));
-        const duration = 2000;
-        const step = target / (duration / 16);
-        let current = 0;
-        
-        const timer = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            counter.textContent = target;
-            clearInterval(timer);
-          } else {
-            counter.textContent = Math.floor(current);
+          
+          const heroTagline = document.getElementById('hero-tagline');
+          if (heroTagline) {
+            heroTagline.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
           }
-        }, 16);
-      });
-    }
-
-    function rotateTestimonial() {
-      const track = document.getElementById('testimonial-track');
-      const dots = document.querySelectorAll('.testimonial-dot');
-      
-      currentTestimonial = (currentTestimonial + 1) % 3;
-      track.style.transform = translateX(-${currentTestimonial * 100}%);
-      
-      dots.forEach((dot, index) => {
-        if (index === currentTestimonial) {
-          dot.classList.add('active');
-          dot.style.backgroundColor = 'var(--accent-primary)';
-        } else {
-          dot.classList.remove('active');
-          dot.style.backgroundColor = 'var(--accent-secondary)';
-        }
-      });
-    }
-
-    async function onConfigChange(config) {
-      const root = document.documentElement;
-      root.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
-      root.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
-      root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
-      root.style.setProperty('--accent-primary', config.accent_primary_color || defaultConfig.accent_primary_color);
-      root.style.setProperty('--accent-secondary', config.accent_secondary_color || defaultConfig.accent_secondary_color);
-      
-      const customFont = config.font_family || defaultConfig.font_family;
-      const baseFontStack = 'Arial, sans-serif';
-      document.body.style.fontFamily = ${customFont}, ${baseFontStack};
-      
-      const baseSize = config.font_size || defaultConfig.font_size;
-      document.querySelectorAll('h1, h2').forEach(el => el.style.fontSize = ${baseSize * 2.5}px);
-      document.querySelectorAll('h3').forEach(el => el.style.fontSize = ${baseSize * 1.5}px);
-      document.querySelectorAll('p, a, button, input, textarea, select').forEach(el => el.style.fontSize = ${baseSize}px);
-      
-      document.getElementById('store-name-header').textContent = config.store_name || defaultConfig.store_name;
-      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
-      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
-      document.getElementById('tagline-text').textContent = config.tagline || defaultConfig.tagline;
-      document.getElementById('cta-button').textContent = config.cta_button || defaultConfig.cta_button;
-      document.getElementById('contact-email-value').textContent = config.contact_email || defaultConfig.contact_email;
-      document.getElementById('contact-instagram-value').textContent = config.contact_instagram || defaultConfig.contact_instagram;
-      document.getElementById('contact-phone-value').textContent = config.contact_phone || defaultConfig.contact_phone;
-      document.getElementById('footer-copyright').textContent = config.footer_text || defaultConfig.footer_text;
-      document.getElementById('footer-store-name').textContent = config.store_name || defaultConfig.store_name;
-    }
-
-    const dataHandler = {
-      onDataChanged(data) {
-        allRecords = data;
-      }
-    };
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      if (window.elementSdk) {
-        await window.elementSdk.init({
-          defaultConfig,
-          onConfigChange,
-          mapToCapabilities: (config) => ({
-            recolorables: [
-              {
-                get: () => config.background_color || defaultConfig.background_color,
-                set: (value) => {
-                  config.background_color = value;
-                  window.elementSdk.setConfig({ background_color: value });
-                }
-              },
-              {
-                get: () => config.surface_color || defaultConfig.surface_color,
-                set: (value) => {
-                  config.surface_color = value;
-                  window.elementSdk.setConfig({ surface_color: value });
-                }
-              },
-              {
-                get: () => config.text_color || defaultConfig.text_color,
-                set: (value) => {
-                  config.text_color = value;
-                  window.elementSdk.setConfig({ text_color: value });
-                }
-              },
-              {
-                get: () => config.accent_primary_color || defaultConfig.accent_primary_color,
-                set: (value) => {
-                  config.accent_primary_color = value;
-                  window.elementSdk.setConfig({ accent_primary_color: value });
-                }
-              },
-              {
-                get: () => config.accent_secondary_color || defaultConfig.accent_secondary_color,
-                set: (value) => {
-                  config.accent_secondary_color = value;
-                  window.elementSdk.setConfig({ accent_secondary_color: value });
-                }
-              }
-            ],
-            borderables: [],
-            fontEditable: {
-              get: () => config.font_family || defaultConfig.font_family,
+          
+          // Update about section
+          const aboutDesc = document.getElementById('about-description');
+          if (aboutDesc) {
+            aboutDesc.innerHTML = config.about_description || defaultConfig.about_description;
+          }
+          
+          // Update contact info
+          const contactEmailDisplay = document.getElementById('contact-email-display');
+          if (contactEmailDisplay) {
+            contactEmailDisplay.textContent = config.contact_email || defaultConfig.contact_email;
+          }
+          
+          const contactPhoneDisplay = document.getElementById('contact-phone-display');
+          if (contactPhoneDisplay) {
+            contactPhoneDisplay.textContent = config.contact_phone || defaultConfig.contact_phone;
+          }
+          
+          // Update font family
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          document.querySelectorAll('.font-fredoka').forEach(el => {
+            el.style.fontFamily = `${fontFamily}, sans-serif`;
+          });
+          
+          // Update font size
+          const fontSize = config.font_size || defaultConfig.font_size;
+          document.documentElement.style.fontSize = `${fontSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
               set: (value) => {
-                config.font_family = value;
-                window.elementSdk.setConfig({ font_family: value });
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
               }
             },
-            fontSizeable: {
-              get: () => config.font_size || defaultConfig.font_size,
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
               set: (value) => {
-                config.font_size = value;
-                window.elementSdk.setConfig({ font_size: value });
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
               }
             }
-          }),
-          mapToEditPanelValues: (config) => new Map([
-            ['store_name', config.store_name || defaultConfig.store_name],
-            ['tagline', config.tagline || defaultConfig.tagline],
-            ['hero_title', config.hero_title || defaultConfig.hero_title],
-            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
-            ['cta_button', config.cta_button || defaultConfig.cta_button],
-            ['contact_email', config.contact_email || defaultConfig.contact_email],
-            ['contact_instagram', config.contact_instagram || defaultConfig.contact_instagram],
-            ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
-            ['footer_text', config.footer_text || defaultConfig.footer_text]
-          ])
-        });
-      }
-
-      if (window.dataSdk) {
-        const initResult = await window.dataSdk.init(dataHandler);
-        if (!initResult.isOk) {
-          console.error('Failed to initialize data SDK');
-        }
-      }
-
-      renderProducts();
-      observeElements();
-      
-      const countersObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounters();
-            countersObserver.disconnect();
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
           }
-        });
-      }, { threshold: 0.5 });
-      
-      countersObserver.observe(document.querySelector('.counter-number').parentElement.parentElement);
-
-      testimonialInterval = setInterval(rotateTestimonial, 5000);
-
-      document.getElementById('search-toggle').addEventListener('click', () => {
-        document.getElementById('search-bar').classList.toggle('hidden');
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['about_description', config.about_description || defaultConfig.about_description],
+          ['contact_email', config.contact_email || defaultConfig.contact_email],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone]
+        ])
       });
-
-      document.getElementById('product-search').addEventListener('input', () => {
-        renderProducts();
-      });
-
-      document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
-        document.getElementById('mobile-menu').classList.toggle('hidden');
-      });
-
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          document.querySelectorAll('.filter-btn').forEach(b => {
-            b.classList.remove('active');
-            b.style.backgroundColor = 'var(--bg-primary)';
-          });
-          btn.classList.add('active');
-          btn.style.backgroundColor = 'var(--accent-primary)';
-          btn.style.color = 'white';
-          renderProducts(btn.getAttribute('data-category'));
-        });
-      });
-
-      document.querySelectorAll('.testimonial-dot').forEach(dot => {
-        dot.addEventListener('click', () => {
-          clearInterval(testimonialInterval);
-          currentTestimonial = parseInt(dot.getAttribute('data-index'));
-          const track = document.getElementById('testimonial-track');
-          track.style.transform = translateX(-${currentTestimonial * 100}%);
+    }
+    
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    
+    function openMenu() {
+      mobileMenu.classList.add('active');
+      menuOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMenu() {
+      mobileMenu.classList.remove('active');
+      menuOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    
+    mobileMenuBtn.addEventListener('click', openMenu);
+    closeMenuBtn.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+    
+    // Close menu when clicking nav links
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+    
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
           
-          document.querySelectorAll('.testimonial-dot').forEach((d, i) => {
-            if (i === currentTestimonial) {
-              d.classList.add('active');
-              d.style.backgroundColor = 'var(--accent-primary)';
-            } else {
-              d.classList.remove('active');
-              d.style.backgroundColor = 'var(--accent-secondary)';
-            }
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
           });
-          
-          testimonialInterval = setInterval(rotateTestimonial, 5000);
-        });
-      });
-
-      document.getElementById('chatbot-toggle').addEventListener('click', () => {
-        document.getElementById('chatbot-window').classList.toggle('active');
-      });
-
-      document.getElementById('chat-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('chat-input');
-        const message = input.value.trim();
-        if (!message) return;
-        
-        const messagesDiv = document.getElementById('chat-messages');
-        messagesDiv.innerHTML += `
-          <div class="mb-4 text-right">
-            <div class="inline-block p-3 rounded-lg" style="background-color: var(--accent-primary); color: white;">
-              <p>${message}</p>
-            </div>
-          </div>
-        `;
-        
-        setTimeout(() => {
-          messagesDiv.innerHTML += `
-            <div class="mb-4">
-              <div class="inline-block p-3 rounded-lg" style="background-color: var(--bg-secondary);">
-                <p>${currentLang === 'id' ? 'Terima kasih atas pesan Anda! Tim kami akan segera menghubungi Anda.' : 'Thank you for your message! Our team will contact you soon.'}</p>
-              </div>
-            </div>
-          `;
-          messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }, 1000);
-        
-        input.value = '';
-        messagesDiv.scrollTop = messagesDiv.scrollHeight;
-      });
-
-      document.getElementById('close-modal').addEventListener('click', () => {
-        const modal = document.getElementById('product-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.getElementById('order-form').reset();
-        document.getElementById('order-form-message').classList.add('hidden');
-      });
-
-      document.getElementById('contact-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        if (allRecords.length >= 999) {
-          const messageDiv = document.getElementById('contact-form-message');
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Maaf, batas maksimum 999 pesan telah tercapai. Silakan hubungi kami melalui email atau telepon.' :
-            'Sorry, maximum limit of 999 messages reached. Please contact us via email or phone.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-          return;
         }
-        
-        const submitBtn = document.getElementById('contact-submit-btn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
-        submitBtn.disabled = true;
-        
-        const formData = {
-          id: 'contact_' + Date.now(),
-          type: 'contact',
-          name: document.getElementById('contact-name').value,
-          email: document.getElementById('contact-email-input').value,
-          phone: '',
-          message: document.getElementById('contact-message').value,
-          rating: 0,
-          product_id: '',
-          product_name: '',
-          size: '',
-          quantity: 0,
-          timestamp: new Date().toISOString()
-        };
-        
-        const result = await window.dataSdk.create(formData);
-        
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-        
-        const messageDiv = document.getElementById('contact-form-message');
-        if (result.isOk) {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Pesan berhasil dikirim! Kami akan segera menghubungi Anda.' :
-            'Message sent successfully! We will contact you soon.';
-          messageDiv.style.backgroundColor = '#EFE';
-          messageDiv.style.color = '#060';
-          messageDiv.classList.remove('hidden');
-          document.getElementById('contact-form').reset();
-          setTimeout(() => messageDiv.classList.add('hidden'), 5000);
-        } else {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Terjadi kesalahan. Silakan coba lagi.' :
-            'An error occurred. Please try again.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-        }
-      });
-
-      document.querySelectorAll('.rating-star').forEach(star => {
-        star.addEventListener('click', () => {
-          selectedRating = parseInt(star.getAttribute('data-rating'));
-          document.getElementById('feedback-rating-value').value = selectedRating;
-          
-          document.querySelectorAll('.rating-star').forEach((s, index) => {
-            if (index < selectedRating) {
-              s.textContent = '★';
-              s.style.color = 'var(--accent-primary)';
-            } else {
-              s.textContent = '☆';
-              s.style.color = 'var(--text-primary)';
-            }
-          });
-        });
-      });
-
-      document.getElementById('feedback-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        if (allRecords.length >= 999) {
-          const messageDiv = document.getElementById('feedback-form-message');
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Maaf, batas maksimum 999 masukan telah tercapai.' :
-            'Sorry, maximum limit of 999 feedbacks reached.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-          return;
-        }
-        
-        const submitBtn = document.getElementById('feedback-submit-btn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
-        submitBtn.disabled = true;
-        
-        const formData = {
-          id: 'feedback_' + Date.now(),
-          type: 'feedback',
-          name: document.getElementById('feedback-name').value,
-          email: '',
-          phone: '',
-          message: document.getElementById('feedback-comment').value,
-          rating: selectedRating,
-          product_id: '',
-          product_name: '',
-          size: '',
-          quantity: 0,
-          timestamp: new Date().toISOString()
-        };
-        
-        const result = await window.dataSdk.create(formData);
-        
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-        
-        const messageDiv = document.getElementById('feedback-form-message');
-        if (result.isOk) {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Terima kasih atas masukan Anda!' :
-            'Thank you for your feedback!';
-          messageDiv.style.backgroundColor = '#EFE';
-          messageDiv.style.color = '#060';
-          messageDiv.classList.remove('hidden');
-          document.getElementById('feedback-form').reset();
-          selectedRating = 0;
-          document.querySelectorAll('.rating-star').forEach(s => {
-            s.textContent = '☆';
-            s.style.color = 'var(--text-primary)';
-          });
-          setTimeout(() => messageDiv.classList.add('hidden'), 5000);
-        } else {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Terjadi kesalahan. Silakan coba lagi.' :
-            'An error occurred. Please try again.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('order-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        if (allRecords.length >= 999) {
-          const messageDiv = document.getElementById('order-form-message');
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Maaf, batas maksimum 999 pesanan telah tercapai. Silakan hubungi kami langsung.' :
-            'Sorry, maximum limit of 999 orders reached. Please contact us directly.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-          return;
-        }
-        
-        const submitBtn = document.getElementById('order-submit-btn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<div class="loading-spinner mx-auto"></div>';
-        submitBtn.disabled = true;
-        
-        const product = products.find(p => p.id === currentProductId);
-        const formData = {
-          id: 'order_' + Date.now(),
-          type: 'order',
-          name: document.getElementById('order-name').value,
-          email: document.getElementById('order-email').value,
-          phone: document.getElementById('order-phone').value,
-          message: '',
-          rating: 0,
-          product_id: currentProductId,
-          product_name: product.name,
-          size: document.getElementById('order-size').value,
-          quantity: parseInt(document.getElementById('order-quantity').value),
-          timestamp: new Date().toISOString()
-        };
-        
-        const result = await window.dataSdk.create(formData);
-        
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-        
-        const messageDiv = document.getElementById('order-form-message');
-        if (result.isOk) {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Pesanan berhasil! Kami akan menghubungi Anda segera.' :
-            'Order placed successfully! We will contact you soon.';
-          messageDiv.style.backgroundColor = '#EFE';
-          messageDiv.style.color = '#060';
-          messageDiv.classList.remove('hidden');
-          setTimeout(() => {
-            document.getElementById('close-modal').click();
-          }, 2000);
-        } else {
-          messageDiv.textContent = currentLang === 'id' ? 
-            'Terjadi kesalahan. Silakan coba lagi.' :
-            'An error occurred. Please try again.';
-          messageDiv.style.backgroundColor = '#FEE';
-          messageDiv.style.color = '#C00';
-          messageDiv.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('cta-button').addEventListener('click', () => {
-        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
       });
     });
-
-    window.openProductModal = openProductModal;
+    
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('slide-up');
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe elements for animation
+    document.querySelectorAll('.card-playful, .portfolio-card, .contact-card, .timeline-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+    
+    // Skill bars animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 200);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    document.querySelectorAll('#skills').forEach(el => skillObserver.observe(el));
+    
+    // Header scroll effect
+    const header = document.querySelector('header');
+    let lastScroll = 0;
+    
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 100) {
+        header.classList.add('shadow-lg');
+      } else {
+        header.classList.remove('shadow-lg');
+      }
+      
+      lastScroll = currentScroll;
+    });
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99ff212de5d9ec19',t:'MTc2MzM4MTQ3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c85fe9a31c1c63b',t:'MTc3MDE2NDM0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
